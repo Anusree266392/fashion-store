@@ -1,0 +1,1537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>ÉLORA - Fashion Store</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the latest fashion trends at Elora Fashion Store.">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .fashion-logo {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #b76e79;
+      text-decoration: none;
+    }
+
+    .fashion-image {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .fashion-category img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .fashion-category h5 {
+      margin-top: 15px;
+    }
+
+    .card img {
+      transition: 0.4s;
+    }
+
+    .card img:hover {
+      transform: scale(1.03);
+    }
+
+    .text-primary {
+      color: #b76e79 !important;
+    }
+
+    .btn-primary {
+      background: #b76e79;
+      border-color: #b76e79;
+    }
+
+    .btn-cart {
+      background: #b76e79;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .btn-cart:hover {
+      background: #914f5a;
+      color: white;
+    }
+
+    .btn-wishlist {
+      color: #b76e79;
+    }
+
+    .fashion-banner {
+      background: #f8e9e7;
+    }
+
+    .fashion-banner img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    .card {
+      border: none;
+    }
+
+    .card-title {
+      font-size: 19px;
+    }
+
+    .rating {
+      color: #e3a52d;
+    }
+
+    .fashion-category a {
+      text-decoration: none;
+      color: #222;
+    }
+
+    .instagram-item img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .service-icon {
+      font-size: 40px;
+    }
+
+    @media(max-width:768px) {
+      .fashion-banner img {
+        height: 280px;
+      }
+
+      .fashion-image {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SVG ICONS -->
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="arrow-right" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M17.92 11.62a1 1 0 0 0-.21-.33l-5-5a1 1 0 0 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1 1 0 0 0 0 1.42l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/>
+  </symbol>
+</svg>
+
+<!-- CART -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart">
+  <div class="offcanvas-header">
+    <h4>Your Shopping Bag</h4>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <h5 class="text-primary">Your Cart</h5>
+
+    <ul class="list-group mb-3" id="cartItems">
+      <li class="list-group-item text-muted">Your cart is empty.</li>
+    </ul>
+
+    <h5 id="cartTotal">Total: ₹0</h5>
+
+    <button class="btn btn-dark w-100 mt-3" onclick="checkout()">
+      Proceed to Checkout
+    </button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasSearch">
+  <div class="offcanvas-header">
+    <h4>Search Products</h4>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <input type="text" class="form-control" id="mobileSearch"
+      placeholder="Search fashion..." oninput="searchProducts(this.value)">
+  </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+  <div class="container py-2">
+
+    <div class="row py-4 align-items-center">
+
+      <div class="col-sm-4 col-lg-3 text-center text-sm-start">
+        <a href="#" class="fashion-logo">ÉLORA.</a>
+        <p class="small mb-0">STYLE YOUR STORY</p>
+      </div>
+
+      <div class="col-sm-6 col-lg-5 d-none d-lg-block">
+        <div class="search-bar border rounded-2 px-3">
+          <input type="text" id="desktopSearch"
+            class="form-control border-0"
+            placeholder="Search for dresses, tops, accessories..."
+            oninput="searchProducts(this.value)">
+        </div>
+      </div>
+
+      <div class="col-sm-8 col-lg-4 d-flex justify-content-end gap-4 align-items-center">
+
+        <div class="support-box text-end d-none d-xl-block">
+          <span class="text-muted">Customer Support</span>
+          <h6>+91 98765 43210</h6>
+        </div>
+
+        <div class="support-box text-end d-none d-xl-block">
+          <span class="text-muted">Email</span>
+          <h6>hello@elorafashion.com</h6>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <hr class="m-0">
+  </div>
+
+  <div class="container">
+    <nav class="main-menu d-flex navbar navbar-expand-lg">
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+
+        <div class="offcanvas-header">
+          <h5 class="fashion-logo">ÉLORA.</h5>
+          <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body justify-content-between">
+
+          <select class="filter-categories border-0 mb-0">
+            <option>Shop by Category</option>
+            <option>Women's Wear</option>
+            <option>Men's Wear</option>
+            <option>Accessories</option>
+            <option>Footwear</option>
+          </select>
+
+          <ul class="navbar-nav menu-list list-unstyled d-flex gap-md-3 mb-0">
+
+            <li class="nav-item">
+              <a href="#home" class="nav-link active">Home</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                Collections
+              </a>
+              <ul class="dropdown-menu">
+                <li><a href="#categories" class="dropdown-item">Women</a></li>
+                <li><a href="#categories" class="dropdown-item">Men</a></li>
+                <li><a href="#categories" class="dropdown-item">Accessories</a></li>
+                <li><a href="#new-arrivals" class="dropdown-item">New Arrivals</a></li>
+                <li><a href="#bestselling" class="dropdown-item">Best Sellers</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a href="#new-arrivals" class="nav-link">New Arrivals</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="#bestselling" class="nav-link">Trending</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="#latest-blog" class="nav-link">Blog</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="#footer" class="nav-link">Contact</a>
+            </li>
+
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <ul class="d-flex list-unstyled m-0 gap-3">
+
+              <li>
+                <a href="#register">
+                  <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#bestselling">
+                  <iconify-icon icon="mdi:heart" class="fs-4"></iconify-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
+                  <iconify-icon icon="mdi:cart" class="fs-4"></iconify-icon>
+                  <span id="cartCount" class="badge bg-primary rounded-circle">0</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSearch">
+                  <iconify-icon icon="tabler:search" class="fs-4"></iconify-icon>
+                </a>
+              </li>
+
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN BANNER -->
+
+<section id="home" class="fashion-banner">
+  <div class="container">
+    <div class="swiper main-swiper">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide py-5">
+          <div class="row banner-content align-items-center">
+
+            <div class="img-wrapper col-md-5">
+              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800" alt="Women's fashion">
+            </div>
+
+            <div class="content-wrapper col-md-7 p-5 mb-5">
+              <div class="text-primary text-uppercase mb-4">
+                NEW SEASON COLLECTION
+              </div>
+
+              <h2 class="banner-title display-1 fw-normal">
+                Discover Your <span class="text-primary">Style</span>
+              </h2>
+
+              <p>Fashion that makes you feel confident, beautiful and unique.</p>
+
+              <a href="#new-arrivals" class="btn btn-outline-dark btn-lg text-uppercase">
+                Shop Now →
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="swiper-slide py-5">
+          <div class="row banner-content align-items-center">
+
+            <div class="img-wrapper col-md-5">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Fashion shopping">
+            </div>
+
+            <div class="content-wrapper col-md-7 p-5 mb-5">
+              <div class="text-primary text-uppercase mb-4">
+                LIMITED TIME OFFER
+              </div>
+
+              <h2 class="banner-title display-1 fw-normal">
+                Upgrade Your <span class="text-primary">Wardrobe</span>
+              </h2>
+
+              <p>Explore the latest trends at amazing prices.</p>
+
+              <a href="#new-arrivals" class="btn btn-outline-dark btn-lg text-uppercase">
+                Explore Now →
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="swiper-slide py-5">
+          <div class="row banner-content align-items-center">
+
+            <div class="img-wrapper col-md-5">
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800" alt="Fashion model">
+            </div>
+
+            <div class="content-wrapper col-md-7 p-5 mb-5">
+              <div class="text-primary text-uppercase mb-4">
+                FASHION FOR EVERYONE
+              </div>
+
+              <h2 class="banner-title display-1 fw-normal">
+                Be Bold. Be <span class="text-primary">Different.</span>
+              </h2>
+
+              <p>Find your perfect look with ÉLORA Fashion.</p>
+
+              <a href="#categories" class="btn btn-outline-dark btn-lg text-uppercase">
+                Discover More →
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="swiper-pagination mb-5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+  <div class="container my-3 py-5">
+
+    <div class="section-header text-center">
+      <h2 class="display-3 fw-normal">Shop By Category</h2>
+      <p>Find your perfect style</p>
+    </div>
+
+    <div class="row my-5">
+
+      <div class="col text-center fashion-category">
+        <a href="#new-arrivals">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400" alt="Women's collection">
+          <h5>Women</h5>
+        </a>
+      </div>
+
+      <div class="col text-center fashion-category">
+        <a href="#new-arrivals">
+          <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=400" alt="Men's collection">
+          <h5>Men</h5>
+        </a>
+      </div>
+
+      <div class="col text-center fashion-category">
+        <a href="#new-arrivals">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400" alt="New collection">
+          <h5>New Arrivals</h5>
+        </a>
+      </div>
+
+      <div class="col text-center fashion-category">
+        <a href="#bestselling">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400" alt="Fashion dresses">
+          <h5>Dresses</h5>
+        </a>
+      </div>
+
+      <div class="col text-center fashion-category">
+        <a href="#bestselling">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400" alt="Shoes">
+          <h5>Footwear</h5>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+
+<section id="new-arrivals" class="my-5 overflow-hidden">
+  <div class="container pb-5">
+
+    <div class="section-header d-md-flex justify-content-between align-items-center mb-3">
+
+      <div>
+        <h2 class="display-3 fw-normal">New Arrivals</h2>
+        <p>Fresh styles just for you!</p>
+      </div>
+
+      <a href="#bestselling" class="btn btn-outline-dark btn-lg text-uppercase">
+        Shop Now →
+      </a>
+
+    </div>
+
+    <div class="products-carousel swiper">
+      <div class="swiper-wrapper">
+
+        <!-- PRODUCT 1 -->
+
+        <div class="swiper-slide">
+          <div class="z-1 position-absolute rounded-3 m-3 px-3 border">New</div>
+
+          <div class="card position-relative">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" class="fashion-image" alt="Floral dress">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4 m-0">Floral Summer Dress</h3>
+
+              <div class="card-text">
+                <span class="rating">★★★★★ 5.0</span>
+                <h3 class="text-primary">₹1,499</h3>
+
+                <div class="d-flex flex-wrap mt-3">
+                  <a href="javascript:void(0)" onclick="addToCart('Floral Summer Dress',1499)" class="btn-cart me-3 px-4 pt-3 pb-3">
+                    ADD TO CART
+                  </a>
+                  <a href="#" class="btn-wishlist px-4 pt-3">
+                    ♡
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+
+        <div class="swiper-slide">
+          <div class="card position-relative">
+            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600" class="fashion-image" alt="Casual shirt">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4 m-0">Classic Casual Shirt</h3>
+
+              <div class="card-text">
+                <span class="rating">★★★★★ 4.8</span>
+                <h3 class="text-primary">₹999</h3>
+
+                <div class="d-flex flex-wrap mt-3">
+                  <a href="javascript:void(0)" onclick="addToCart('Classic Casual Shirt',999)" class="btn-cart me-3 px-4 pt-3 pb-3">ADD TO CART</a>
+                  <a href="#" class="btn-wishlist px-4 pt-3">♡</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+
+        <div class="swiper-slide">
+          <div class="z-1 position-absolute rounded-3 m-3 px-3 border">SALE</div>
+
+          <div class="card position-relative">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9WxbgqivRm9_Az3s4CAHZJb8spe9FWvqpf8dXNONqqg&s=10" class="fashion-image" alt="Stylish outfit">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4 m-0">Elegant Party Outfit</h3>
+
+              <div class="card-text">
+                <span class="rating">★★★★★ 5.0</span>
+                <h3 class="text-primary">₹1,799</h3>
+
+                <div class="d-flex flex-wrap mt-3">
+                  <a href="javascript:void(0)" onclick="addToCart('Elegant Party Outfit',1799)" class="btn-cart me-3 px-4 pt-3 pb-3">ADD TO CART</a>
+                  <a href="#" class="btn-wishlist px-4 pt-3">♡</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 4 -->
+
+        <div class="swiper-slide">
+          <div class="card position-relative">
+            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600" class="fashion-image" alt="Women's fashion">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4 m-0">Trendy Crop Top</h3>
+
+              <div class="card-text">
+                <span class="rating">★★★★★ 4.9</span>
+                <h3 class="text-primary">₹699</h3>
+
+                <div class="d-flex flex-wrap mt-3">
+                  <a href="javascript:void(0)" onclick="addToCart('Trendy Crop Top',699)" class="btn-cart me-3 px-4 pt-3 pb-3">ADD TO CART</a>
+                  <a href="#" class="btn-wishlist px-4 pt-3">♡</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 5 -->
+
+        <div class="swiper-slide">
+          <div class="card position-relative">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" class="fashion-image" alt="Fashion outfit">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4 m-0">Street Style Outfit</h3>
+
+              <div class="card-text">
+                <span class="rating">★★★★★ 4.7</span>
+                <h3 class="text-primary">₹1,299</h3>
+
+                <div class="d-flex flex-wrap mt-3">
+                  <a href="javascript:void(0)" onclick="addToCart('Street Style Outfit',1299)" class="btn-cart me-3 px-4 pt-3 pb-3">ADD TO CART</a>
+                  <a href="#" class="btn-wishlist px-4 pt-3">♡</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING PRODUCTS -->
+
+<section id="foodies" class="my-5">
+  <div class="container my-5 py-5">
+
+    <div class="section-header d-md-flex justify-content-between align-items-center">
+
+      <div>
+        <h2 class="display-3 fw-normal">Trending Collections</h2>
+        <p>Explore our most-loved styles</p>
+      </div>
+
+      <div class="mb-4 mb-md-0">
+        <button class="filter-button me-3 active" data-filter="*">ALL</button>
+        <button class="filter-button me-3" data-filter=".women">WOMEN</button>
+        <button class="filter-button me-3" data-filter=".men">MEN</button>
+        <button class="filter-button me-3" data-filter=".accessories">ACCESSORIES</button>
+      </div>
+
+    </div>
+
+    <div class="isotope-container row">
+
+      <!-- PRODUCT 1 -->
+
+      <div class="item women col-md-4 col-lg-3 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" class="fashion-image" alt="Women's dress">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Elegant Women's Dress</h3>
+            <span class="rating">★★★★★ 5.0</span>
+            <h3 class="text-primary">₹1,599</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Elegant Womens Dress',1599)" class="btn-cart d-inline-block mt-2 px-4 py-3">
+              ADD TO CART
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2 -->
+
+      <div class="item men col-md-4 col-lg-3 my-4">
+        <div class="z-1 position-absolute rounded-3 m-3 px-3 border">NEW</div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=600" class="fashion-image" alt="Men's outfit">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Men's Casual Outfit</h3>
+            <span class="rating">★★★★★ 4.8</span>
+            <h3 class="text-primary">₹1,299</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Mens Casual Outfit',1299)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 3 -->
+
+      <div class="item women col-md-4 col-lg-3 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" class="fashion-image" alt="Women's style">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Classic Fashion Look</h3>
+            <span class="rating">★★★★★ 4.9</span>
+            <h3 class="text-primary">₹1,899</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Classic Fashion Look',1899)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 4 -->
+
+      <div class="item accessories col-md-4 col-lg-3 my-4">
+        <div class="z-1 position-absolute rounded-3 m-3 px-3 border">SALE</div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600" class="fashion-image" alt="Fashion shoes">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Classic Sneakers</h3>
+            <span class="rating">★★★★★ 4.7</span>
+            <h3 class="text-primary">₹1,499</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Classic Sneakers',1499)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 5 -->
+
+      <div class="item women col-md-4 col-lg-3 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600" class="fashion-image" alt="Fashion clothing">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Modern Fashion Wear</h3>
+            <span class="rating">★★★★★ 4.9</span>
+            <h3 class="text-primary">₹1,199</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Modern Fashion Wear',1199)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 6 -->
+
+      <div class="item men col-md-4 col-lg-3 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600" class="fashion-image" alt="Men's shirt">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Premium Men's Shirt</h3>
+            <span class="rating">★★★★★ 4.8</span>
+            <h3 class="text-primary">₹899</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Premium Mens Shirt',899)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 7 -->
+
+      <div class="item accessories col-md-4 col-lg-3 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600" class="fashion-image" alt="Handbag">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Stylish Handbag</h3>
+            <span class="rating">★★★★★ 4.9</span>
+            <h3 class="text-primary">₹1,699</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Stylish Handbag',1699)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 8 -->
+
+      <div class="item women col-md-4 col-lg-3 my-4">
+        <div class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRagllQrURDMtTolK6saRRyEBYAnVu2cG233RCjyrXU-g&s=10" class="fashion-image" alt="Party wear">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4">Party Wear Collection</h3>
+            <span class="rating">★★★★★ 4.8</span>
+            <h3 class="text-primary">₹2,199</h3>
+
+            <a href="javascript:void(0)" onclick="addToCart('Party Wear Collection',2199)" class="btn-cart d-inline-block mt-2 px-4 py-3">ADD TO CART</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SALE BANNER -->
+
+<section id="banner-2" class="my-3 fashion-banner">
+  <div class="container">
+
+    <div class="row flex-row-reverse banner-content align-items-center">
+
+      <div class="img-wrapper col-12 col-md-6">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Fashion sale">
+      </div>
+
+      <div class="content-wrapper col-12 offset-md-1 col-md-5 p-5">
+
+        <div class="text-primary text-uppercase mb-3 fs-4">
+          MEGA FASHION SALE
+        </div>
+
+        <h2 class="banner-title display-1 fw-normal">
+          Up to 50% Off!
+        </h2>
+
+        <p>Make your wardrobe more stylish with our exclusive sale collection.</p>
+
+        <a href="#bestselling" class="btn btn-outline-dark btn-lg text-uppercase">
+          Shop Sale →
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+
+<section id="testimonial">
+  <div class="container my-5 py-5">
+
+    <div class="row">
+      <div class="offset-md-1 col-md-10">
+
+        <div class="swiper testimonial-swiper">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="row">
+                <div class="col-2">
+                  <h1 class="text-primary">❝</h1>
+                </div>
+
+                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
+                  <p class="fs-2">
+                    "I absolutely love the collection! The quality is amazing, and every outfit makes me feel confident."
+                  </p>
+                  <p class="text-black">- Ananya R.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="row">
+                <div class="col-2">
+                  <h1 class="text-primary">❝</h1>
+                </div>
+
+                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
+                  <p class="fs-2">
+                    "Beautiful designs, affordable prices and excellent customer service. Definitely my favourite store!"
+                  </p>
+                  <p class="text-black">- Meera S.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="row">
+                <div class="col-2">
+                  <h1 class="text-primary">❝</h1>
+                </div>
+
+                <div class="col-md-10 mt-md-5 p-5 pt-0 pt-md-5">
+                  <p class="fs-2">
+                    "ÉLORA has the perfect outfits for every occasion. I will definitely shop here again!"
+                  </p>
+                  <p class="text-black">- Priya K.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLING -->
+
+<section id="bestselling" class="my-5 overflow-hidden">
+  <div class="container py-5 mb-5">
+
+    <div class="section-header d-md-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="display-3 fw-normal">Best Selling Products</h2>
+        <p>Our customers' favourite picks</p>
+      </div>
+
+      <a href="#new-arrivals" class="btn btn-outline-dark btn-lg">
+        Explore All →
+      </a>
+    </div>
+
+    <div class="swiper bestselling-swiper">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600" class="fashion-image" alt="Fashion outfit">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4">Trendy Women's Outfit</h3>
+              <span class="rating">★★★★★ 5.0</span>
+              <h3 class="text-primary">₹1,499</h3>
+              <a href="javascript:void(0)" onclick="addToCart('Trendy Womens Outfit',1499)" class="btn-cart d-inline-block px-4 py-3">ADD TO CART</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" class="fashion-image" alt="Street style">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4">Street Style Collection</h3>
+              <span class="rating">★★★★★ 4.9</span>
+              <h3 class="text-primary">₹1,299</h3>
+              <a href="javascript:void(0)" onclick="addToCart('Street Style Collection',1299)" class="btn-cart d-inline-block px-4 py-3">ADD TO CART</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=600" class="fashion-image" alt="Fashion collection">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4">Designer Casual Wear</h3>
+              <span class="rating">★★★★★ 4.8</span>
+              <h3 class="text-primary">₹1,899</h3>
+              <a href="javascript:void(0)" onclick="addToCart('Designer Casual Wear',1899)" class="btn-cart d-inline-block px-4 py-3">ADD TO CART</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600" class="fashion-image" alt="Clothing collection">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4">Premium Fashion Wear</h3>
+              <span class="rating">★★★★★ 5.0</span>
+              <h3 class="text-primary">₹1,699</h3>
+              <a href="javascript:void(0)" onclick="addToCart('Premium Fashion Wear',1699)" class="btn-cart d-inline-block px-4 py-3">ADD TO CART</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" class="fashion-image" alt="Dress">
+
+            <div class="card-body p-0">
+              <h3 class="card-title pt-4">Elegant Summer Dress</h3>
+              <span class="rating">★★★★★ 4.9</span>
+              <h3 class="text-primary">₹1,599</h3>
+              <a href="javascript:void(0)" onclick="addToCart('Elegant Summer Dress',1599)" class="btn-cart d-inline-block px-4 py-3">ADD TO CART</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+
+<section id="register" style="background:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600') center/cover no-repeat;">
+
+  <div class="container">
+    <div class="row my-5 py-5">
+
+      <div class="offset-md-3 col-md-6 my-5 p-4" style="background:rgba(255,255,255,.9);">
+
+        <h2 class="display-3 fw-normal text-center">
+          Get 20% Off on Your <span class="text-primary">First Purchase</span>
+        </h2>
+
+        <p class="text-center">Join the ÉLORA fashion community.</p>
+
+        <form onsubmit="registerUser(event)">
+
+          <div class="mb-3">
+            <input type="email" id="email" class="form-control form-control-lg" placeholder="Enter Your Email Address" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="password" id="password1" class="form-control form-control-lg" placeholder="Create Password" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="password" id="password2" class="form-control form-control-lg" placeholder="Repeat Password" required>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-dark btn-lg">
+              REGISTER NOW
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+
+<section id="latest-blog" class="my-5">
+  <div class="container py-5 my-5">
+
+    <div class="section-header d-md-flex justify-content-between align-items-center mb-3">
+      <h2 class="display-3 fw-normal">Fashion Journal</h2>
+      <a href="#" class="btn btn-outline-dark btn-lg">READ ALL →</a>
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-4 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700" class="fashion-image" alt="Fashion trends">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4 pb-3">10 Fashion Trends You Need to Try This Season</h3>
+
+            <p class="blog-paragraph fs-6">
+              Explore the latest trends and discover new ways to express your personality through fashion.
+            </p>
+
+            <a href="#" class="blog-read">READ MORE →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" class="fashion-image" alt="Fashion styling">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4 pb-3">How to Build Your Perfect Wardrobe</h3>
+
+            <p class="blog-paragraph fs-6">
+              Learn how to create stylish outfits with simple wardrobe essentials.
+            </p>
+
+            <a href="#" class="blog-read">READ MORE →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 my-4">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700" class="fashion-image" alt="Street fashion">
+
+          <div class="card-body p-0">
+            <h3 class="card-title pt-4 pb-3">Everyday Styling Tips for a Classy Look</h3>
+
+            <p class="blog-paragraph fs-6">
+              Simple styling ideas to make your everyday outfits look more fashionable.
+            </p>
+
+            <a href="#" class="blog-read">READ MORE →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="service">
+  <div class="container py-5 my-5">
+
+    <div class="row g-md-5 pt-4">
+
+      <div class="col-md-3 my-3">
+        <div class="card">
+          <h2 class="text-primary">🚚</h2>
+          <h3 class="card-title py-2">Free Delivery</h3>
+          <p class="blog-paragraph">Free delivery on selected orders.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 my-3">
+        <div class="card">
+          <h2 class="text-primary">🔒</h2>
+          <h3 class="card-title py-2">Secure Payment</h3>
+          <p class="blog-paragraph">Safe and secure shopping experience.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 my-3">
+        <div class="card">
+          <h2 class="text-primary">🏷️</h2>
+          <h3 class="card-title py-2">Special Offers</h3>
+          <p class="blog-paragraph">Exciting deals and exclusive discounts.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 my-3">
+        <div class="card">
+          <h2 class="text-primary">⭐</h2>
+          <h3 class="card-title py-2">Quality Guarantee</h3>
+          <p class="blog-paragraph">Premium quality products for everyone.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+
+<section id="insta" class="my-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="display-3 fw-normal">Follow Our Style</h2>
+      <p class="text-primary">@elorafashion</p>
+    </div>
+  </div>
+
+  <div class="row g-0 py-3">
+
+    <div class="col instagram-item">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400" alt="Fashion look">
+      </a>
+    </div>
+
+    <div class="col instagram-item">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400" alt="Fashion look">
+      </a>
+    </div>
+
+    <div class="col instagram-item">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400" alt="Fashion look">
+      </a>
+    </div>
+
+    <div class="col instagram-item">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400" alt="Fashion look">
+      </a>
+    </div>
+
+    <div class="col instagram-item">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400" alt="Fashion look">
+      </a>
+    </div>
+
+    <div class="col instagram-item">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=400" alt="Fashion look">
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="footer" class="my-5">
+
+  <div class="container py-5 my-5">
+    <div class="row">
+
+      <div class="col-md-3">
+        <div class="footer-menu">
+
+          <a href="#" class="fashion-logo">ÉLORA.</a>
+
+          <p class="blog-paragraph fs-6 mt-3">
+            Discover your personal style with our latest fashion collections.
+          </p>
+
+          <div class="social-links">
+            <ul class="d-flex list-unstyled gap-3">
+
+              <li><a href="#"><iconify-icon icon="ri:facebook-fill"></iconify-icon></a></li>
+
+              <li><a href="#"><iconify-icon icon="ri:twitter-fill"></iconify-icon></a></li>
+
+              <li><a href="#"><iconify-icon icon="ri:pinterest-fill"></iconify-icon></a></li>
+
+              <li><a href="#"><iconify-icon icon="ri:instagram-fill"></iconify-icon></a></li>
+
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="footer-menu">
+
+          <h3>Quick Links</h3>
+
+          <ul class="menu-list list-unstyled">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#categories" class="nav-link">Collections</a></li>
+            <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+            <li><a href="#bestselling" class="nav-link">Best Sellers</a></li>
+            <li><a href="#latest-blog" class="nav-link">Fashion Blog</a></li>
+          </ul>
+
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="footer-menu">
+
+          <h3>Customer Support</h3>
+
+          <ul class="menu-list list-unstyled">
+            <li><a href="#" class="nav-link">FAQs</a></li>
+            <li><a href="#" class="nav-link">Shipping Information</a></li>
+            <li><a href="#" class="nav-link">Returns & Refunds</a></li>
+            <li><a href="#" class="nav-link">Payment Methods</a></li>
+            <li><a href="#" class="nav-link">Privacy Policy</a></li>
+          </ul>
+
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div>
+
+          <h3>Our Newsletter</h3>
+
+          <p class="blog-paragraph fs-6">
+            Subscribe to receive the latest collections, fashion tips and special offers.
+          </p>
+
+          <form onsubmit="subscribeNewsletter(event)" class="search-bar border rounded-pill px-2">
+
+            <div class="d-flex align-items-center">
+              <input type="email" id="newsletterEmail" class="form-control border-0 bg-transparent" placeholder="Your email address" required>
+
+              <button type="submit" class="btn text-primary">
+                ➜
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- FOOTER BOTTOM -->
+
+<div id="footer-bottom">
+  <div class="container">
+
+    <hr class="m-0">
+
+    <div class="row mt-3">
+
+      <div class="col-md-6">
+        <p class="secondary-font">
+          © 2026 ÉLORA Fashion. All rights reserved.
+        </p>
+      </div>
+
+      <div class="col-md-6 text-md-end">
+        <p class="secondary-font">
+          Designed for Fashion Lovers.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/plugins.js"></script>
+<script src="js/script.js"></script>
+
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+<!-- FASHION STORE JAVASCRIPT -->
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price) {
+
+  let existing = cart.find(item => item.name === name);
+
+  if(existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+
+  alert(name + " added to your cart!");
+}
+
+function updateCart() {
+
+  let cartItems = document.getElementById("cartItems");
+
+  let cartCount = document.getElementById("cartCount");
+
+  let cartTotal = document.getElementById("cartTotal");
+
+  let total = 0;
+  let count = 0;
+
+  cartItems.innerHTML = "";
+
+  if(cart.length === 0) {
+    cartItems.innerHTML =
+      '<li class="list-group-item">Your cart is empty.</li>';
+  }
+
+  cart.forEach((item, index) => {
+
+    total += item.price * item.quantity;
+    count += item.quantity;
+
+    cartItems.innerHTML += `
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>${item.name}</strong><br>
+          ₹${item.price} × ${item.quantity}
+          <div>
+            <button class="btn btn-sm btn-outline-dark mt-2"
+              onclick="changeQuantity(${index},-1)">−</button>
+
+            <button class="btn btn-sm btn-outline-dark mt-2"
+              onclick="changeQuantity(${index},1)">+</button>
+
+            <button class="btn btn-sm btn-danger mt-2"
+              onclick="removeItem(${index})">Remove</button>
+          </div>
+        </div>
+        <strong>₹${item.price * item.quantity}</strong>
+      </li>
+    `;
+
+  });
+
+  cartCount.innerText = count;
+
+  cartTotal.innerText = "Total: ₹" + total;
+}
+
+function changeQuantity(index, amount) {
+
+  cart[index].quantity += amount;
+
+  if(cart[index].quantity <= 0) {
+    cart.splice(index,1);
+  }
+
+  updateCart();
+}
+
+function removeItem(index) {
+
+  cart.splice(index,1);
+
+  updateCart();
+}
+
+function checkout() {
+
+  if(cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Thank you for shopping with ÉLORA! Checkout demonstration only.");
+
+}
+
+function registerUser(event) {
+
+  event.preventDefault();
+
+  let password1 = document.getElementById("password1").value;
+
+  let password2 = document.getElementById("password2").value;
+
+  if(password1 !== password2) {
+    alert("Passwords do not match!");
+    return;
+  }
+
+  alert("Registration successful!");
+
+  event.target.reset();
+}
+
+function subscribeNewsletter(event) {
+
+  event.preventDefault();
+
+  alert("Thank you for subscribing to ÉLORA!");
+
+  event.target.reset();
+}
+
+function searchProducts(value) {
+
+  let search = value.toLowerCase();
+
+  let products = document.querySelectorAll(".isotope-container .item");
+
+  products.forEach(product => {
+
+    let productName = product.innerText.toLowerCase();
+
+    product.style.display =
+      productName.includes(search) ? "" : "none";
+
+  });
+
+}
+
+// Initialize sliders
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  if(typeof Swiper !== "undefined") {
+
+    new Swiper(".main-swiper", {
+      loop: true,
+      autoplay: {
+        delay: 4000
+      },
+      pagination: {
+        el: ".main-swiper .swiper-pagination",
+        clickable: true
+      }
+    });
+
+    new Swiper(".products-carousel", {
+      loop: true,
+      spaceBetween: 25,
+      slidesPerView: 1,
+      autoplay: {
+        delay: 3500
+      },
+      breakpoints: {
+        576: {
+          slidesPerView: 2
+        },
+        768: {
+          slidesPerView: 3
+        },
+        1200: {
+          slidesPerView: 4
+        }
+      }
+    });
+
+    new Swiper(".bestselling-swiper", {
+      loop: true,
+      spaceBetween: 25,
+      slidesPerView: 1,
+      breakpoints: {
+        576: {
+          slidesPerView: 2
+        },
+        768: {
+          slidesPerView: 3
+        },
+        1200: {
+          slidesPerView: 4
+        }
+      }
+    });
+
+    new Swiper(".testimonial-swiper", {
+      loop: true,
+      pagination: {
+        el: ".testimonial-swiper .swiper-pagination",
+        clickable: true
+      },
+      autoplay: {
+        delay: 5000
+      }
+    });
+
+  }
+
+  // Product category filters
+
+  document.querySelectorAll(".filter-button").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+      document.querySelectorAll(".filter-button").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      this.classList.add("active");
+
+      let filter = this.getAttribute("data-filter");
+
+      document.querySelectorAll(".isotope-container .item").forEach(item => {
+
+        if(filter === "*" || item.classList.contains(filter.substring(1))) {
+          item.style.display = "";
+        } else {
+          item.style.display = "none";
+        }
+
+      });
+
+    });
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
